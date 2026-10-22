@@ -3,8 +3,10 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'QaydaBar.kz — Қазақстандағы үздік дүкендер',
-  description: 'Қазақстандағы дүкендер, тауарлар және жергілікті брендтер агрегаторы.',
+  title: 'Qaydabar — Ақтаудағы дүкендер мен тауарлар',
+  description: 'Qaydabar — Ақтаудағы дүкендер, супермаркеттер, тауарлар және жергілікті брендтер каталогы.',
+  keywords: ['Qaydabar', 'Ақтау дүкендері', 'Ақтау супермаркеттері', 'тауарлар', 'дүкендер'],
+  applicationName: 'Qaydabar',
   generator: 'v0.app',
   icons: {
     icon: [
