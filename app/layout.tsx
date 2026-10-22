@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   keywords: ['Qaydabar', 'Ақтау дүкендері', 'Ақтау супермаркеттері', 'тауарлар', 'дүкендер'],
   applicationName: 'Qaydabar',
   generator: 'v0.app',
+  verification: {
+    google: 'tPJKA6KRw8pCGML_0ExehQUgO3_O2esJAvbcEBqw2aI',
+  },
   icons: {
     icon: [
       {
