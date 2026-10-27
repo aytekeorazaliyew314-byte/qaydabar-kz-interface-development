@@ -162,3 +162,27 @@
     font-family: Arial, "Noto Sans", "Segoe UI", sans-serif;
   }
 }
+
+/* QaydaBar bright red and yellow brand palette */
+:root,
+:root:not(.light),
+.dark {
+  color-scheme: light;
+  --background: oklch(0.76 0.19 28) !important;
+  --foreground: oklch(0.16 0.02 45) !important;
+  --card: oklch(0.9 0.17 94) !important;
+  --card-foreground: oklch(0.16 0.02 45) !important;
+  --popover: oklch(0.94 0.13 96) !important;
+  --popover-foreground: oklch(0.16 0.02 45) !important;
+  --primary: oklch(0.84 0.19 92) !important;
+  --primary-foreground: oklch(0.16 0.02 45) !important;
+  --secondary: oklch(0.67 0.2 28) !important;
+  --secondary-foreground: oklch(0.98 0.02 95) !important;
+  --muted: oklch(0.82 0.15 70) !important;
+  --muted-foreground: oklch(0.26 0.03 45) !important;
+  --accent: oklch(0.9 0.19 96) !important;
+  --accent-foreground: oklch(0.16 0.02 45) !important;
+  --border: oklch(0.28 0.08 35 / 28%) !important;
+  --input: oklch(0.28 0.08 35 / 34%) !important;
+  --ring: oklch(0.27 0.08 35) !important;
+}
