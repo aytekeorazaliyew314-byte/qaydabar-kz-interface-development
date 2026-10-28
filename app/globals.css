@@ -163,6 +163,29 @@
   }
 }
 
+/* Keep controls visually distinct without changing the page background. */
+button {
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+}
+
+button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
 /* QaydaBar bright red and yellow brand palette */
 :root,
 :root:not(.light),
