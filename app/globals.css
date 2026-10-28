@@ -168,21 +168,21 @@
 :root:not(.light),
 .dark {
   color-scheme: light;
-  --background: #ff5a4f !important;
-  --foreground: #17110b !important;
-  --card: #ffd84d !important;
-  --card-foreground: #17110b !important;
-  --popover: #ffe477 !important;
-  --popover-foreground: #17110b !important;
-  --primary: #ffd21f !important;
-  --primary-foreground: #17110b !important;
-  --secondary: #ff705f !important;
-  --secondary-foreground: #17110b !important;
-  --muted: #ffca45 !important;
-  --muted-foreground: #17110b !important;
-  --accent: #ffe05b !important;
-  --accent-foreground: #17110b !important;
-  --border: #7f2418 !important;
-  --input: #7f2418 !important;
-  --ring: #7f2418 !important;
+  --background: #111111 !important;
+  --foreground: #facc15 !important;
+  --card: #1d1d1d !important;
+  --card-foreground: #facc15 !important;
+  --popover: #202020 !important;
+  --popover-foreground: #facc15 !important;
+  --primary: #facc15 !important;
+  --primary-foreground: #111111 !important;
+  --secondary: #272727 !important;
+  --secondary-foreground: #facc15 !important;
+  --muted: #292929 !important;
+  --muted-foreground: #fde68a !important;
+  --accent: #facc15 !important;
+  --accent-foreground: #111111 !important;
+  --border: #facc15 !important;
+  --input: #facc15 !important;
+  --ring: #facc15 !important;
 }
