@@ -165,7 +165,7 @@
 
 /* Consistent controls; individual button classes can still define their colors. */
 button {
-  border: 1px solid rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(8, 125, 60, 0.45);
   border-radius: 0.75rem;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
   transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
