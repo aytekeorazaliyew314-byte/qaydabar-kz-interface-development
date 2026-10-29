@@ -57,7 +57,7 @@ export default function Page() {
   const [assistantInput, setAssistantInput] = useState('')
   const { messages, sendMessage, status } = useChat()
   const t = copy[language]
-  const categories = [{ id: 'all' as Category, label: t.all }, { id: 'auto' as Category, label: t.auto }, { id: 'fashion' as Category, label: t.fashion }, { id: 'tech' as Category, label: t.tech }, { id: 'home' as Category, label: t.home }]
+  const categories = [{ id: 'all' as Category, label: t.all }]
   const filtered = useMemo(() => catalog.filter((p) => (category === 'all' || p.category === category) && `${p.store} ${p.title.kz} ${p.title.ru} ${p.title.en}`.toLowerCase().includes(query.toLowerCase())), [catalog, category, query])
   const syncCatalog = async () => {
     setSyncing(true); setSourceError('')
