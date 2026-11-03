@@ -43,7 +43,7 @@ function makeDemoProducts(): Product[] {
       title: { kz: `${demoNames[item]} ${index + 1}`, ru: `${demoNames[item]} ${index + 1}`, en: `${demoNames[item]} ${index + 1}` },
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
-      price: `${price.toLocaleString('kk-KZ')} ₸`,
+      price: `${price.toLocaleString('en-US')} ₸`,
       image: `https://images.unsplash.com/photo-${['1544787219-7f47ccb76574', '1551024506-0bccd828d307', '1523275335684-37898b6baf30', '1505740420928-5e560c06d30e', '1600185365483-26d7a4cc7519'][index % 5]}?auto=format&fit=crop&w=640&q=80`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
@@ -87,7 +87,7 @@ export default function Page() {
       const response = await fetch('/api/catalog', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: sourceUrl, productPrice, productImage }) })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
-      const imported: Product[] = result.products.map((p: { id: string; title: string; price: number; image: string | null; store: string; address: string; whatsapp: string; instagram: string }) => ({ id: p.id, title: { kz: p.title, ru: p.title, en: p.title }, store: p.store || 'Verified store', category: 'all', price: `${p.price.toLocaleString('kk-KZ')} ₸`, image: p.image || '', status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' }, whatsapp: p.whatsapp, address: p.address, instagram: p.instagram }))
+      const imported: Product[] = result.products.map((p: { id: string; title: string; price: number; image: string | null; store: string; address: string; whatsapp: string; instagram: string }) => ({ id: p.id, title: { kz: p.title, ru: p.title, en: p.title }, store: p.store || 'Verified store', category: 'all', price: `${p.price.toLocaleString('en-US')} ₸`, image: p.image || '', status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' }, whatsapp: p.whatsapp, address: p.address, instagram: p.instagram }))
       setCatalog(imported); setSyncStatus('connected'); setBusinessSent(true)
     } catch (error) { setSyncStatus('error'); setSourceError(error instanceof Error ? error.message : 'Sync failed') } finally { setSyncing(false) }
   }
