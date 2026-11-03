@@ -28,19 +28,22 @@ const copy = {
   en: { nav: ['Catalog', 'Stores', 'For business'], hero: 'Find what you need, simply', sub: 'Discover Aktau and Mangystau stores and local brands in one place.', search: 'Search products, stores or brands...', city: 'City', categories: 'Categories', all: 'All', auto: 'Auto parts', fashion: 'Clothing & fashion', tech: 'Electronics', home: 'Home & living', popular: 'Popular picks', viewAll: 'View all', found: 'products found', verified: 'Verified store', new: 'New', inStock: 'In stock', contact: 'Contact store', why: 'Why QaydaBar?', whyText: 'Search, compare and connect with stores — all in one place.', about: 'A useful directory for Kazakhstan stores and local brands.', links: 'Links', businesses: 'For business', aboutUs: 'About us', help: 'Help', cities: ['Aktau / Mangystau Region'], assistant: 'AI assistant', assistantSub: 'I can help you find products', example: 'For example: “Find headphones up to 100,000 ₸ in Aktau”', question: 'Write your question...', send: 'Send', submitted: 'Request received', submittedSub: 'The source will be checked. Products appear only after verification.', social: 'Social media' },
 } as const
 
-const demoStores = ['Ақтау Маркет', 'Маңғыстау Сауда', 'Каспий Дүкені', 'Ақтау Техно', 'Жаңа Өмір', 'Береке Market']
-const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-шағынаудан, 44-үй, Ақтау', '26-шағынаудан, 16-үй, Ақтау', 'Ақтау қаласы, Маңғыстау облысы', '2-шағынаудан, 7-үй, Жаңаөзен', 'Шетпе ауылы, Маңғыстау облысы']
-const demoNames = ['Қара шай', 'Көк шай', 'Кола сусыны', 'Құлаққап', 'Смартфон қаптамасы', 'Авто майы', 'Жазғы көйлек', 'Үйге арналған шам', 'Ас үй жинағы', 'Балалар аяқ киімі']
-const demoCategory: Category[] = ['home', 'home', 'home', 'tech', 'tech', 'auto', 'fashion', 'home', 'home', 'fashion']
+const demoStores = ['Ақтау Маркет', 'Маңғыстау Сауда', 'Каспий Дүкені', 'Ақтау Техно', 'Жаңа Өмір', 'Береке Market', 'Шерқала Store', 'Каспий Plaza']
+const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-шағынаудан, 44-үй, Ақтау', '26-шағынаудан, 16-үй, Ақтау', 'Ақтау қаласы, Маңғыстау облысы', '2-шағынаудан, 7-үй, Жаңаөзен', 'Шетпе ауылы, Маңғыстау облысы', 'Форт-Шевченко қаласы, Маңғыстау облысы', 'Бейнеу ауылы, Маңғыстау облысы']
+const demoNames = ['Қара шай', 'Көк шай', 'Кола сусыны', 'Минералды су', 'Құлаққап', 'Смартфон қаптамасы', 'Ақылды сағат', 'Ноутбук сөмкесі', 'Авто майы', 'Дөңгелек жинағы', 'Жазғы көйлек', 'Ерлер жейдесі', 'Балалар аяқ киімі', 'Үйге арналған шам', 'Ас үй жинағы', 'Перде жиынтығы', 'Кофеқайнатқыш', 'Тоңазытқыш сөресі', 'Спорт сөмкесі', 'Балық аулау қармағы']
+const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
+const demoCategory: Category[] = ['home', 'home', 'home', 'home', 'tech', 'tech', 'tech', 'tech', 'auto', 'auto', 'fashion', 'fashion', 'fashion', 'home', 'home', 'home', 'home', 'home', 'fashion', 'home']
 
 function makeDemoProducts(): Product[] {
   return Array.from({ length: 2000 }, (_, index) => {
     const item = index % demoNames.length
+    const descriptor = demoDescriptors[Math.floor(index / demoNames.length) % demoDescriptors.length]
+    const modelNumber = String(1000 + index).slice(-4)
     const price = 850 + ((index * 137) % 249150)
     const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
     return {
       id: `demo-${index + 1}`,
-      title: { kz: `${demoNames[item]} ${index + 1}`, ru: `${demoNames[item]} ${index + 1}`, en: `${demoNames[item]} ${index + 1}` },
+      title: { kz: `${descriptor} ${demoNames[item]} M-${modelNumber}`, ru: `${descriptor} ${demoNames[item]} M-${modelNumber}`, en: `${descriptor} ${demoNames[item]} M-${modelNumber}` },
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
