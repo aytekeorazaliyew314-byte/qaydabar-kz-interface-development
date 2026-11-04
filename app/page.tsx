@@ -55,7 +55,7 @@ function makeDemoProducts(): Product[] {
   })
 }
 
-const products: Product[] = makeDemoProducts()
+const products: Product[] = []
 
 export default function Page() {
   const [language, setLanguage] = useState<Language>('kz')
