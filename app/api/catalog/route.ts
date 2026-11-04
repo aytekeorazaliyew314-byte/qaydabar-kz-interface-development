@@ -32,7 +32,7 @@ async function syncCatalog(input: { url: string; query?: string; category?: stri
   if (!contentType.includes('json')) throw new Error('Connect a JSON API/feed. HTML scraping is not enabled.')
   const payload = await response.json()
   const rows = Array.isArray(payload) ? payload : Array.isArray(payload.products) ? payload.products : Array.isArray(payload.items) ? payload.items : Array.isArray(payload.data) ? payload.data : []
-  const products = rows.filter(isProduct).map(normalize).filter((product): product is NonNullable<ReturnType<typeof normalize>> => Boolean(product)).filter((product) => matchesFilters(product, input))
+  const products = rows.filter(isProduct).map(normalize).filter((product: ReturnType<typeof normalize>): product is NonNullable<ReturnType<typeof normalize>> => Boolean(product)).filter((product: NonNullable<ReturnType<typeof normalize>>) => matchesFilters(product, input))
   return { ok: true, products, syncedAt: new Date().toISOString(), count: products.length, filters: { query: input.query ?? '', category: input.category ?? 'all', city: input.city ?? '', minPrice: input.minPrice, maxPrice: input.maxPrice } }
 }
 
