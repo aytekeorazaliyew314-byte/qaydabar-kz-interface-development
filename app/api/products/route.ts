@@ -1,15 +1,9 @@
 import { NextResponse } from 'next/server'
-import { headers } from 'next/headers'
-import { and, desc, eq } from 'drizzle-orm'
-import { auth } from '@/lib/auth'
+import { desc, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { product } from '@/lib/db/schema'
 
-async function getUserId() {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session?.user) return null
-  return session.user.id
-}
+const PUBLIC_CATALOG_OWNER = 'public'
 
 function toClientProduct(row: typeof product.$inferSelect) {
   return {
@@ -24,23 +18,18 @@ function toClientProduct(row: typeof product.$inferSelect) {
 }
 
 export async function GET() {
-  const userId = await getUserId()
-  if (!userId) return NextResponse.json({ products: [] })
-  const rows = await db.select().from(product).where(eq(product.userId, userId)).orderBy(desc(product.createdAt))
+  const rows = await db.select().from(product).where(eq(product.userId, PUBLIC_CATALOG_OWNER)).orderBy(desc(product.createdAt))
   return NextResponse.json({ products: rows.map(toClientProduct) })
 }
 
 export async function POST(request: Request) {
-  const userId = await getUserId()
-  if (!userId) return NextResponse.json({ error: 'Sign in to save products.' }, { status: 401 })
-
   const body = await request.json()
   const products = Array.isArray(body.products) ? body.products : []
   if (!products.length) return NextResponse.json({ error: 'No products to save.' }, { status: 400 })
 
   const rows = products.filter((item: unknown): item is Record<string, unknown> => Boolean(item && typeof item === 'object')).map((item: Record<string, unknown>) => ({
     id: String(item.id ?? crypto.randomUUID()),
-    userId,
+    userId: PUBLIC_CATALOG_OWNER,
     name: String(item.title ?? item.name ?? 'Unnamed product').slice(0, 240),
     category: String(item.category ?? 'all').slice(0, 40),
     price: Math.max(0, Math.round(Number(item.price) || 0)),
