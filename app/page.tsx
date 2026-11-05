@@ -32,7 +32,8 @@ const copy = {
 
 const demoStores = ['Ақтау Маркет', 'Маңғыстау Сауда', 'Каспий Дүкені', 'Ақтау Техно', 'Жаңа Өмір', 'Береке Market', 'Шерқала Store', 'Каспий Plaza']
 const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-шағынаудан, 44-үй, Ақтау', '26-шағынаудан, 16-үй, Ақтау', 'Ақтау қаласы, Маңғыстау облысы', '2-шағынаудан, 7-үй, Жаңаөзен', 'Шетпе ауылы, Маңғыстау облысы', 'Форт-Шевченко қаласы, Маңғыстау облысы', 'Бейнеу ауылы, Маңғыстау облысы']
-const demoNames = ['Қара шай', 'Көк шай', 'Кола сусыны', 'Минералды су', 'Құлаққап', 'Смартфон қаптамасы', 'Ақылды сағат', 'Ноутбук сөмкесі', 'Авто майы', 'Дөңгелек жинағы', 'Жазғы көйлек', 'Ерлер жейдесі', 'Балалар аяқ киімі', 'Үйге арналған шам', 'Ас үй жинағы', 'Перде жиынтығы', 'Кофеқайнатқыш', 'Тоңазытқыш сөресі', 'Спорт сөмкесі', 'Балық аулау қармағы']
+const demoNames = ['Coca-Cola Classic 0.5L', 'Lipton Yellow Label шайы', 'Балтика 0 алкогольсіз сырасы', 'Tassay минералды суы 1L', 'Samsung Galaxy A55', 'Apple iPhone 15', 'Xiaomi Redmi Note 13', 'JBL Tune 770NC құлаққабы', 'Apple Watch SE', 'Baseus зарядтағышы', 'Toyota мотор майы 5W-30', 'Michelin жазғы дөңгелегі', 'Adidas спорт костюмі', 'Nike Air Max аяқ киімі', 'Zara мақта көйлегі', 'IKEA үстел шамы', 'Philips кофеқайнатқышы', 'Tefal электр шәйнегі', 'Ariston тоңазытқышы', 'Shimano балық аулау қармағы']
+const demoImageKeywords = ['coca-cola soda bottle', 'tea box', 'non alcoholic beer can', 'mineral water bottle', 'samsung galaxy smartphone', 'iphone smartphone', 'xiaomi smartphone', 'wireless headphones', 'smart watch', 'usb charger', 'car motor oil', 'michelin tire', 'adidas tracksuit', 'nike sneakers', 'cotton dress', 'table lamp', 'coffee machine', 'electric kettle', 'refrigerator', 'fishing rod']
 const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
 const demoCategory: Category[] = ['home', 'home', 'home', 'home', 'tech', 'tech', 'tech', 'tech', 'auto', 'auto', 'fashion', 'fashion', 'fashion', 'home', 'home', 'home', 'home', 'home', 'fashion', 'home']
 
@@ -49,7 +50,7 @@ function makeDemoProducts(): Product[] {
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: `https://picsum.photos/seed/qaydabar-product-${index + 1}/640/480`,
+      image: `https://loremflickr.com/640/480/${encodeURIComponent(demoImageKeywords[item])}?lock=${index + 1}`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
