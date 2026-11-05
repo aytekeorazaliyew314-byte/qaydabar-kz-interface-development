@@ -50,7 +50,7 @@ function makeDemoProducts(): Product[] {
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: `https://images.unsplash.com/photo-${['1544787219-7f47ccb76574', '1551024506-0bccd828d307', '1523275335684-37898b6baf30', '1505740420928-5e560c06d30e', '1600185365483-26d7a4cc7519'][index % 5]}?auto=format&fit=crop&w=640&q=80`,
+      image: `https://picsum.photos/seed/qaydabar-product-${index + 1}/640/480`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
@@ -58,7 +58,7 @@ function makeDemoProducts(): Product[] {
   })
 }
 
-const products: Product[] = []
+const products: Product[] = makeDemoProducts().slice(0, 100)
 const fetcher = (url: string) => fetch(url).then((response) => response.json())
 
 export default function Page() {
