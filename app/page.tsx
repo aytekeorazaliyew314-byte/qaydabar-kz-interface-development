@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { authClient } from '@/lib/auth-client'
 import { useMemo, useRef, useState } from 'react'
 import useSWR from 'swr'
 import { useChat } from '@ai-sdk/react'
@@ -85,8 +84,6 @@ export default function Page() {
   const [syncStatus, setSyncStatus] = useState<'idle' | 'connected' | 'error'>('idle')
   const [assistantInput, setAssistantInput] = useState('')
   const { messages, sendMessage, status } = useChat()
-  const { data: session } = authClient.useSession()
-  const isAuthenticated = Boolean(session?.user)
   const { data: savedData } = useSWR<{ products?: Array<{ id: string; title: string; price: number; image: string | null; store: string; address: string; whatsapp: string }> }>('/api/products', fetcher)
   const savedProducts = useMemo<Product[]>(() => (savedData?.products ?? []).map((p) => ({ id: p.id, title: { kz: p.title, ru: p.title, en: p.title }, store: p.store, category: 'all', price: `${p.price.toLocaleString('en-US')} ₸`, image: p.image ?? '', status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' }, whatsapp: p.whatsapp, address: p.address })), [savedData])
   const t = copy[language]
@@ -107,7 +104,7 @@ export default function Page() {
   }
 
   return <main className="min-h-screen bg-[#48d27a] text-black">
-    {!isAuthenticated && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title"><div className="w-full max-w-md rounded-3xl border border-[#0f9f50]/40 bg-[#eaffef] p-7 text-center shadow-2xl"><div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#48d27a]"><ShoppingBag className="h-7 w-7" /></div><h2 id="auth-prompt-title" className="text-2xl font-black">QaydaBar-ға қош келдіңіз</h2><p className="mt-3 text-sm leading-6 text-black/70">Сайтты пайдалану үшін міндетті түрде кіріңіз немесе тіркеліңіз.</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><Link href="/sign-in" className="rounded-xl bg-[#087d3c] px-4 py-3 text-sm font-bold text-white">Кіру</Link><Link href="/sign-up" className="rounded-xl border border-[#0f9f50] bg-[#c6f6d5] px-4 py-3 text-sm font-bold text-[#087d3c]">Тіркелу</Link></div></div></div>}
+    {false && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title"><div className="w-full max-w-md rounded-3xl border border-[#0f9f50]/40 bg-[#eaffef] p-7 text-center shadow-2xl"><div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#48d27a]"><ShoppingBag className="h-7 w-7" /></div><h2 id="auth-prompt-title" className="text-2xl font-black">QaydaBar-ға қош келдіңіз</h2><p className="mt-3 text-sm leading-6 text-black/70">Сайтты пайдалану үшін міндетті түрде кіріңіз немесе тіркеліңіз.</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><Link href="/sign-in" className="rounded-xl bg-[#087d3c] px-4 py-3 text-sm font-bold text-white">Кіру</Link><Link href="/sign-up" className="rounded-xl border border-[#0f9f50] bg-[#c6f6d5] px-4 py-3 text-sm font-bold text-[#087d3c]">Тіркелу</Link></div></div></div>}
     <header className="sticky top-0 z-30 border-b border-[#0f9f50]/40 bg-[#2cbf68]/95 shadow-lg shadow-black/10 backdrop-blur-xl"><div className="mx-auto flex max-w-7xl items-center gap-7 px-5 py-4 lg:px-8">
       <a href="#top" className="flex shrink-0 items-center gap-2.5"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#48d27a] text-black"><ShoppingBag className="h-5 w-5" /></span><span className="text-xl font-black tracking-tight">Qayda<span className="text-black">Bar</span></span></a>
       <nav className="hidden items-center gap-7 text-sm font-medium text-[#000000]/75 lg:flex">{t.nav.map((n, i) => <button key={n} onClick={() => i === 0 ? document.querySelector('#catalog')?.scrollIntoView({ behavior: 'smooth' }) : i === 1 ? setStoresOpen(true) : setBusinessOpen(true)} className="!border-[#0f9f50] !bg-[#48d27a] !text-black transition hover:!bg-[#0f9f50]">{n}</button>)}</nav>
