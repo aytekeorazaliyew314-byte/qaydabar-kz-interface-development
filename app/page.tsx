@@ -33,7 +33,29 @@ const copy = {
 const demoStores = ['Ақтау Маркет', 'Маңғыстау Сауда', 'Каспий Дүкені', 'Ақтау Техно', 'Жаңа Өмір', 'Береке Market', 'Шерқала Store', 'Каспий Plaza']
 const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-шағынаудан, 44-үй, Ақтау', '26-шағынаудан, 16-үй, Ақтау', 'Ақтау қаласы, Маңғыстау облысы', '2-шағынаудан, 7-үй, Жаңаөзен', 'Шетпе ауылы, Маңғыстау облысы', 'Форт-Шевченко қаласы, Маңғыстау облысы', 'Бейнеу ауылы, Маңғыстау облысы']
 const demoNames = ['Coca-Cola Classic 0.5L', 'Lipton Yellow Label шайы', 'Балтика 0 алкогольсіз сырасы', 'Tassay минералды суы 1L', 'Samsung Galaxy A55', 'Apple iPhone 15', 'Xiaomi Redmi Note 13', 'JBL Tune 770NC құлаққабы', 'Apple Watch SE', 'Baseus зарядтағышы', 'Toyota мотор майы 5W-30', 'Michelin жазғы дөңгелегі', 'Adidas спорт костюмі', 'Nike Air Max аяқ киімі', 'Zara мақта көйлегі', 'IKEA үстел шамы', 'Philips кофеқайнатқышы', 'Tefal электр шәйнегі', 'Ariston тоңазытқышы', 'Shimano балық аулау қармағы']
-const demoImageKeywords = ['coca-cola soda bottle', 'tea box', 'non alcoholic beer can', 'mineral water bottle', 'samsung galaxy smartphone', 'iphone smartphone', 'xiaomi smartphone', 'wireless headphones', 'smart watch', 'usb charger', 'car motor oil', 'michelin tire', 'adidas tracksuit', 'nike sneakers', 'cotton dress', 'table lamp', 'coffee machine', 'electric kettle', 'refrigerator', 'fishing rod']
+// Stable product photos per demo item (the previous keyword image service returned HTTP 500, so cards stayed empty).
+const demoImages = [
+  'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=640&h=480&q=80',
+  'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&h=480&q=80',
+]
 const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
 const demoCategory: Category[] = ['home', 'home', 'home', 'home', 'tech', 'tech', 'tech', 'tech', 'auto', 'auto', 'fashion', 'fashion', 'fashion', 'home', 'home', 'home', 'home', 'home', 'fashion', 'home']
 
@@ -50,7 +72,7 @@ function makeDemoProducts(): Product[] {
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: `https://loremflickr.com/640/480/${encodeURIComponent(demoImageKeywords[item])}?lock=${index + 1}`,
+      image: demoImages[item],
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
