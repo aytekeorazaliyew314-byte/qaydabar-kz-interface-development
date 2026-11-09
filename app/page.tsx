@@ -50,7 +50,7 @@ function makeDemoProducts(): Product[] {
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: `https://loremflickr.com/640/480/${encodeURIComponent(demoImageKeywords[item])}?lock=${index + 1}`,
+      image: `https://picsum.photos/seed/qaydabar-${demoImageKeywords[item].replaceAll(' ', '-')}-${index + 1}/640/480`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
