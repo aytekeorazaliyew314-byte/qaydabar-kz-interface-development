@@ -67,14 +67,15 @@ function makeDemoProducts(): Product[] {
     const modelNumber = String(1000 + index).slice(-4)
     const variant = Math.floor(index / demoNames.length)
     const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
+    const productTitle = `${descriptor} ${demoNames[item]} M-${modelNumber}`
     const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
     return {
       id: `demo-${index + 1}`,
-      title: { kz: `${descriptor} ${demoNames[item]} M-${modelNumber}`, ru: `${descriptor} ${demoNames[item]} M-${modelNumber}`, en: `${descriptor} ${demoNames[item]} M-${modelNumber}` },
+      title: { kz: productTitle, ru: productTitle, en: productTitle },
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: `https://picsum.photos/seed/qaydabar-unique-product-${index + 1}/640/480`,
+      image: `https://placehold.co/640x480/0f9f50/ffffff?text=${encodeURIComponent(productTitle)}`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
