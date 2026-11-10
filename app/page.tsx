@@ -69,7 +69,7 @@ function makeDemoProducts(): Product[] {
     const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
     const displayName = `${descriptor} ${demoNames[item]} M-${modelNumber}`
   const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
-  const image = `/api/product-image?title=${encodeURIComponent(displayName)}&price=${encodeURIComponent(`${price.toLocaleString('en-US')} ₸`)}`
+  const image = `/api/product-image?title=${encodeURIComponent(displayName)}&price=${encodeURIComponent(`${price.toLocaleString('en-US')} ₸`)}&variant=${index}`
   return {
       id: `demo-${index + 1}`,
       title: { kz: displayName, ru: displayName, en: displayName },
