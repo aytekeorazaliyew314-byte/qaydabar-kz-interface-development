@@ -56,7 +56,8 @@ const demoImages = [
   'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=640&h=480&q=80',
   'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&h=480&q=80',
 ]
-const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
+  const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
+  const demoBasePrices = [450, 1800, 650, 350, 139990, 329990, 89990, 44990, 139990, 12990, 24990, 49990, 34990, 59990, 29990, 18990, 44990, 24990, 199990, 27990]
 const demoCategory: Category[] = ['home', 'home', 'home', 'home', 'tech', 'tech', 'tech', 'tech', 'auto', 'auto', 'fashion', 'fashion', 'fashion', 'home', 'home', 'home', 'home', 'home', 'fashion', 'home']
 
 function makeDemoProducts(): Product[] {
@@ -64,15 +65,17 @@ function makeDemoProducts(): Product[] {
     const item = index % demoNames.length
     const descriptor = demoDescriptors[Math.floor(index / demoNames.length) % demoDescriptors.length]
     const modelNumber = String(1000 + index).slice(-4)
-    const price = 850 + ((index * 137) % 249150)
+    const variant = Math.floor(index / demoNames.length)
+    const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
+    const displayName = `${descriptor} ${demoNames[item]} M-${modelNumber}`
     const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
     return {
       id: `demo-${index + 1}`,
-      title: { kz: `${descriptor} ${demoNames[item]} M-${modelNumber}`, ru: `${descriptor} ${demoNames[item]} M-${modelNumber}`, en: `${descriptor} ${demoNames[item]} M-${modelNumber}` },
+      title: { kz: displayName, ru: displayName, en: displayName },
       store: demoStores[index % demoStores.length],
       category: demoCategory[item],
       price: `${price.toLocaleString('en-US')} ₸`,
-      image: demoImages[item],
+      image: `https://placehold.co/640x480/0f9f50/ffffff?text=${encodeURIComponent(displayName)}`,
       status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
       whatsapp: phone.replaceAll(' ', ''),
       address: demoAddresses[index % demoAddresses.length],
