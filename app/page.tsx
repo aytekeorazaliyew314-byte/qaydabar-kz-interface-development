@@ -69,7 +69,7 @@ function makeDemoProducts(): Product[] {
     const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
     const displayName = `${descriptor} ${demoNames[item]} M-${modelNumber}`
   const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
-  const image = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><rect width="640" height="480" fill="#d9fbe4"/><rect x="48" y="48" width="544" height="300" rx="32" fill="#48d27a"/><circle cx="320" cy="190" r="92" fill="#087d3c" opacity=".22"/><text x="320" y="185" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#fff">${displayName}</text><text x="320" y="225" text-anchor="middle" font-family="Arial" font-size="22" fill="#fff">Маңғыстау • ${price.toLocaleString('en-US')} ₸</text><text x="320" y="410" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#087d3c">QaydaBar</text></svg>`)}`
+  const image = `/api/product-image?title=${encodeURIComponent(displayName)}&price=${encodeURIComponent(`${price.toLocaleString('en-US')} ₸`)}`
   return {
       id: `demo-${index + 1}`,
       title: { kz: displayName, ru: displayName, en: displayName },
