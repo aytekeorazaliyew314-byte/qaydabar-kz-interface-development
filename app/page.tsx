@@ -35,26 +35,7 @@ const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-ша�
 const demoNames = ['Coca-Cola Classic 0.5L', 'Lipton Yellow Label шайы', 'Балтика 0 алкогольсіз сырасы', 'Tassay минералды суы 1L', 'Samsung Galaxy A55', 'Apple iPhone 15', 'Xiaomi Redmi Note 13', 'JBL Tune 770NC құлаққабы', 'Apple Watch SE', 'Baseus зарядтағышы', 'Toyota мотор майы 5W-30', 'Michelin жазғы дөңгелегі', 'Adidas спорт костюмі', 'Nike Air Max аяқ киімі', 'Zara мақта көйлегі', 'IKEA үстел шамы', 'Philips кофеқайнатқышы', 'Tefal электр шәйнегі', 'Ariston тоңазытқышы', 'Shimano балық аулау қармағы']
 // Stable product photos per demo item (the previous keyword image service returned HTTP 500, so cards stayed empty).
 const demoImages = [
-  'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=640&h=480&q=80',
-  'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&h=480&q=80',
+  '/products/coca-cola.png', '/products/lipton-tea.png', '/products/baltika-beer.png', '/products/tassay-water.png', '/products/samsung-a55.png', '/products/iphone-15.png', '/products/xiaomi-note13.png', '/products/jbl-headphones.png', '/products/apple-watch.png', '/products/baseus-charger.png', '/products/toyota-oil.png', '/products/michelin-tire.png', '/products/adidas-suit.png', '/products/nike-shoe.png', '/products/zara-dress.png', '/products/ikea-lamp.png', '/products/philips-coffee.png', '/products/tefal-kettle.png', '/products/ariston-fridge.png', '/products/shimano-rod.png', '/products/coca-cola.png', '/products/lipton-tea.png',
 ]
   const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
   const demoBasePrices = [450, 1800, 650, 350, 139990, 329990, 89990, 44990, 139990, 12990, 24990, 49990, 34990, 59990, 29990, 18990, 44990, 24990, 199990, 27990]
@@ -69,7 +50,7 @@ function makeDemoProducts(): Product[] {
     const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
     const displayName = `${descriptor} ${demoNames[item]} M-${modelNumber}`
   const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
-  const image = `/api/product-image?title=${encodeURIComponent(displayName)}&price=${encodeURIComponent(`${price.toLocaleString('en-US')} ₸`)}&variant=${index}`
+  const image = demoImages[item]
   return {
       id: `demo-${index + 1}`,
       title: { kz: displayName, ru: displayName, en: displayName },
