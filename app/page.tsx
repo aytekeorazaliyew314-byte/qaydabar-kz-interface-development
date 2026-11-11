@@ -32,40 +32,72 @@ const copy = {
 
 const demoStores = ['Ақтау Маркет', 'Маңғыстау Сауда', 'Каспий Дүкені', 'Ақтау Техно', 'Жаңа Өмір', 'Береке Market', 'Шерқала Store', 'Каспий Plaza']
 const demoAddresses = ['14-шағынаудан, 32-үй, Ақтау', '17-шағынаудан, 44-үй, Ақтау', '26-шағынаудан, 16-үй, Ақтау', 'Ақтау қаласы, Маңғыстау облысы', '2-шағынаудан, 7-үй, Жаңаөзен', 'Шетпе ауылы, Маңғыстау облысы', 'Форт-Шевченко қаласы, Маңғыстау облысы', 'Бейнеу ауылы, Маңғыстау облысы']
-const demoNames = ['Coca-Cola Classic 0.5L', 'Lipton Yellow Label шайы', 'Балтика 0 алкогольсіз сырасы', 'Tassay минералды суы 1L', 'Samsung Galaxy A55', 'Apple iPhone 15', 'Xiaomi Redmi Note 13', 'JBL Tune 770NC құлаққабы', 'Apple Watch SE', 'Baseus зарядтағышы', 'Toyota мотор майы 5W-30', 'Michelin жазғы дөңгелегі', 'Adidas спорт костюмі', 'Nike Air Max аяқ киімі', 'Zara мақта көйлегі', 'IKEA үстел шамы', 'Philips кофеқайнатқышы', 'Tefal электр шәйнегі', 'Ariston тоңазытқышы', 'Shimano балық аулау қармағы']
-// Stable product photos per demo item (the previous keyword image service returned HTTP 500, so cards stayed empty).
-const demoImages = [
-  '/products/coca-cola.png', '/products/lipton-tea.png', '/products/baltika-beer.png', '/products/tassay-water.png', '/products/samsung-a55.png', '/products/iphone-15.png', '/products/xiaomi-note13.png', '/products/jbl-headphones.png', '/products/apple-watch.png', '/products/baseus-charger.png', '/products/toyota-oil.png', '/products/michelin-tire.png', '/products/adidas-suit.png', '/products/nike-shoe.png', '/products/zara-dress.png', '/products/ikea-lamp.png', '/products/philips-coffee.png', '/products/tefal-kettle.png', '/products/ariston-fridge.png', '/products/shimano-rod.png', '/products/coca-cola.png', '/products/lipton-tea.png',
+const catalogItems: { name: string; price: number; category: Category; image: string }[] = [
+  { name: 'Coca-Cola Classic 0.5 л', price: 450, category: 'home', image: '/products/coca-cola.png' },
+  { name: 'Lipton Yellow Label қара шайы 100 г', price: 1450, category: 'home', image: '/products/lipton-tea.png' },
+  { name: 'Балтика 0 алкогольсіз сырасы 0.45 л', price: 650, category: 'home', image: '/products/baltika-beer.png' },
+  { name: 'Tassay минералды суы 1 л', price: 390, category: 'home', image: '/products/tassay-water.png' },
+  { name: 'Samsung Galaxy A55 8/256 ГБ', price: 189990, category: 'tech', image: '/products/samsung-a55.png' },
+  { name: 'Apple iPhone 15 128 ГБ', price: 369990, category: 'tech', image: '/products/iphone-15.png' },
+  { name: 'Xiaomi Redmi Note 13 8/256 ГБ', price: 99990, category: 'tech', image: '/products/xiaomi-note13.png' },
+  { name: 'JBL Tune 770NC құлаққабы', price: 49990, category: 'tech', image: '/products/jbl-headphones.png' },
+  { name: 'Apple Watch SE 2 40 мм', price: 129990, category: 'tech', image: '/products/apple-watch.png' },
+  { name: 'Baseus 20W USB-C қуаттағышы', price: 7990, category: 'tech', image: '/products/baseus-charger.png' },
+  { name: 'Toyota 5W-30 мотор майы 4 л', price: 18900, category: 'auto', image: '/products/toyota-oil.png' },
+  { name: 'Michelin Primacy 4 205/55 R16 дөңгелегі', price: 58900, category: 'auto', image: '/products/michelin-tire.png' },
+  { name: 'Adidas спорт костюмі', price: 42990, category: 'fashion', image: '/products/adidas-suit.png' },
+  { name: 'Nike Air Max кроссовкасы', price: 64990, category: 'fashion', image: '/products/nike-shoe.png' },
+  { name: 'Zara мақта көйлегі', price: 27990, category: 'fashion', image: '/products/zara-dress.png' },
+  { name: 'IKEA Forsa үстел шамы', price: 16990, category: 'home', image: '/products/ikea-lamp.png' },
+  { name: 'Philips Series 2200 кофеқайнатқышы', price: 199990, category: 'home', image: '/products/philips-coffee.png' },
+  { name: 'Tefal электр шәйнегі 1.7 л', price: 18990, category: 'home', image: '/products/tefal-kettle.png' },
+  { name: 'Ariston 280 л тоңазытқышы', price: 229990, category: 'home', image: '/products/ariston-fridge.png' },
+  { name: 'Shimano Catana балық аулау қармағы', price: 32990, category: 'home', image: '/products/shimano-rod.png' },
+  { name: 'Nescafé Gold еритін кофесі 95 г', price: 2490, category: 'home', image: '/products/nescafe-gold.png' },
+  { name: 'Red Bull энергетикалық сусыны 250 мл', price: 990, category: 'home', image: '/products/red-bull.png' },
+  { name: 'Oreo Original печеньесі', price: 890, category: 'home', image: '/products/oreo.png' },
+  { name: 'Pringles Original чипсы 165 г', price: 1790, category: 'home', image: '/products/pringles.png' },
+  { name: 'Apple iPhone 13 128 ГБ', price: 259990, category: 'tech', image: '/products/iphone-13.png' },
+  { name: 'Samsung Galaxy S24 256 ГБ', price: 389990, category: 'tech', image: '/products/samsung-s24.png' },
+  { name: 'Xiaomi Redmi Buds 5 құлаққабы', price: 17990, category: 'tech', image: '/products/redmi-buds.png' },
+  { name: 'Lenovo IdeaPad Slim 3 ноутбугі', price: 259990, category: 'tech', image: '/products/lenovo-laptop.png' },
+  { name: 'Xiaomi Mi Smart Band 8 білезігі', price: 19990, category: 'tech', image: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Sony WH-CH520 құлаққабы', price: 24990, category: 'tech', image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Logitech M185 сымсыз тінтуірі', price: 6990, category: 'tech', image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Anker PowerCore 20 000 mAh', price: 24990, category: 'tech', image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Canon PIXMA үй принтері', price: 69990, category: 'tech', image: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'TP-Link Archer C6 Wi-Fi роутері', price: 21990, category: 'tech', image: 'https://next-media.elkjop.com/image/dv_web_D1800010021336927/460694/tp-link-archerc6.jpg' },
+  { name: 'Nike спорт сөмкесі 25 л', price: 22990, category: 'fashion', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Puma мақта футболкасы', price: 12990, category: 'fashion', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Reebok жүгіру аяқ киімі', price: 39990, category: 'fashion', image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Levi’s 501 джинсы', price: 39990, category: 'fashion', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'IKEA dining ас үй орындығы', price: 34990, category: 'home', image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Philips LED шамы 9 Вт', price: 1490, category: 'home', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Tefal Easy Fry аэрогрилі', price: 74990, category: 'home', image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Bosch қол блендері', price: 24990, category: 'home', image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Samsung шаңсорғышы 1800 Вт', price: 59990, category: 'home', image: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'IKEA BILLY кітап сөресі', price: 49990, category: 'home', image: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Toyota тежегіш колодкасы', price: 18900, category: 'auto', image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Bosch автомобиль аккумуляторы 60Ah', price: 54990, category: 'auto', image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Castrol EDGE 5W-30 мотор майы 4 л', price: 26900, category: 'auto', image: 'https://cdn.arena.pl/b27b29f6e4cf14521764948ad349ba1f-product_lightbox.jpg' },
+  { name: 'Hankook Kinergy Eco2 195/65 R15', price: 44900, category: 'auto', image: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Xiaomi Mi Electric Scooter 4 Lite', price: 229990, category: 'auto', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Puma Suede Classic кроссовкасы', price: 44990, category: 'fashion', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'Zara әйелдер сөмкесі', price: 29990, category: 'fashion', image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'H&M мақта худиі', price: 19990, category: 'fashion', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=640&h=480&q=80' },
+  { name: 'IKEA FÄRGKLAR керамика ыдыс жиынтығы', price: 14990, category: 'home', image: 'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=640&h=480&q=80' },
 ]
-  const demoDescriptors = ['Premium', 'Eco', 'Classic', 'Pro', 'Comfort', 'Smart', 'Urban', 'Family', 'Travel', 'Daily', 'Fresh', 'Active', 'Home', 'Original', 'Modern', 'Mini', 'Max', 'Local', 'Caspian', 'Mangystau']
-  const demoBasePrices = [450, 1800, 650, 350, 139990, 329990, 89990, 44990, 139990, 12990, 24990, 49990, 34990, 59990, 29990, 18990, 44990, 24990, 199990, 27990]
-const demoCategory: Category[] = ['home', 'home', 'home', 'home', 'tech', 'tech', 'tech', 'tech', 'auto', 'auto', 'fashion', 'fashion', 'fashion', 'home', 'home', 'home', 'home', 'home', 'fashion', 'home']
-
-function makeDemoProducts(): Product[] {
-  return Array.from({ length: 2000 }, (_, index) => {
-    const item = index % demoNames.length
-    const descriptor = demoDescriptors[Math.floor(index / demoNames.length) % demoDescriptors.length]
-    const modelNumber = String(1000 + index).slice(-4)
-    const variant = Math.floor(index / demoNames.length)
-    const price = demoBasePrices[item] + variant * Math.max(100, Math.round(demoBasePrices[item] * 0.07))
-    const displayName = `${descriptor} ${demoNames[item]} M-${modelNumber}`
-  const phone = `+7 7292 ${String(10 + (index % 89)).padStart(2, '0')} ${String(100 + (index % 900)).padStart(3, '0')}`
-  const image = demoImages[item]
-  return {
-      id: `demo-${index + 1}`,
-      title: { kz: displayName, ru: displayName, en: displayName },
-      store: demoStores[index % demoStores.length],
-      category: demoCategory[item],
-      price: `${price.toLocaleString('en-US')} ₸`,
-      image,
-      status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
-      whatsapp: phone.replaceAll(' ', ''),
-      address: demoAddresses[index % demoAddresses.length],
-    }
-  })
-}
-
-const products: Product[] = makeDemoProducts().slice(0, 100)
+const products: Product[] = catalogItems.map((item, index) => ({
+  id: `demo-${index + 1}`,
+  title: { kz: item.name, ru: item.name, en: item.name },
+  store: demoStores[index % demoStores.length],
+  category: item.category,
+  price: `${item.price.toLocaleString('en-US')} ₸`,
+  image: item.image,
+  status: { kz: 'Қолда бар', ru: 'В наличии', en: 'In stock' },
+  whatsapp: `+7729210${String(index + 1).padStart(4, '0')}`,
+  address: demoAddresses[index % demoAddresses.length],
+}))
 const fetcher = (url: string) => fetch(url).then((response) => response.json())
 
 export default function Page() {
@@ -83,7 +115,7 @@ export default function Page() {
   const [sourceUrl, setSourceUrl] = useState('')
   const [productImage, setProductImage] = useState('')
   const [productImageName, setProductImageName] = useState('')
-  const [visibleProducts, setVisibleProducts] = useState(24)
+  const [visibleProducts, setVisibleProducts] = useState(50)
   const [uploadingImage, setUploadingImage] = useState(false)
   const productImageInput = useRef<HTMLInputElement>(null)
   const [productPrice, setProductPrice] = useState('')
