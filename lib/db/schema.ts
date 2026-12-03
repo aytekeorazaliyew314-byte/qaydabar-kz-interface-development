@@ -1,4 +1,4 @@
-import { boolean, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
+import { boolean, integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
@@ -20,4 +20,17 @@ export const account = pgTable('account', {
 
 export const verification = pgTable('verification', {
   id: text('id').primaryKey(), identifier: text('identifier').notNull(), value: text('value').notNull(), expiresAt: timestamp('expiresAt').notNull(), createdAt: timestamp('createdAt'), updatedAt: timestamp('updatedAt'),
+})
+
+export const product = pgTable('product', {
+  id: text('id').primaryKey(),
+  userId: text('userId').notNull(),
+  name: text('name').notNull(),
+  category: text('category').notNull(),
+  price: integer('price').notNull(),
+  address: text('address').notNull(),
+  phone: text('phone').notNull(),
+  imageUrl: text('imageUrl'),
+  sourceUrl: text('sourceUrl'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
