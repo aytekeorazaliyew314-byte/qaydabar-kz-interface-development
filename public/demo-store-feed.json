@@ -1,0 +1,36 @@
+{
+  "store": "Ақтау Маркет",
+  "city": "Ақтау",
+  "products": [
+    {
+      "id": "aktau-001",
+      "title": "Coca-Cola Classic 0.5 л",
+      "price": 350,
+      "category": "home",
+      "store": "Ақтау Маркет",
+      "address": "14-шағынаудан, 32-үй, Ақтау",
+      "whatsapp": "+77292100001",
+      "image": "/products/coca-cola.png"
+    },
+    {
+      "id": "aktau-002",
+      "title": "Samsung Galaxy A55 8/256 ГБ",
+      "price": 189990,
+      "category": "tech",
+      "store": "Маңғыстау Сауда",
+      "address": "17-шағынаудан, 44-үй, Ақтау",
+      "whatsapp": "+77292100005",
+      "image": "/products/samsung-a55.png"
+    },
+    {
+      "id": "aktau-003",
+      "title": "Tefal электр шәйнегі 1.7 л",
+      "price": 12990,
+      "category": "home",
+      "store": "Ақтау Техно",
+      "address": "26-шағынаудан, 16-үй, Ақтау",
+      "whatsapp": "+77292100018",
+      "image": "/products/tefal-kettle.png"
+    }
+  ]
+}
