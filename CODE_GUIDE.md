@@ -1,6 +1,24 @@
-# QaydaBar кодын түсіндіру
+# QaydaBar кодын түсіндіру (No-Code, Low-Code және Coding жіктелуімен)
 
-Бұл файл жобаның жұмысын код мысалдарымен түсіндіреді. Мұғалімге low-code тәсілімен көрсетуге болады.
+Бұл файл жобаның жұмысын нақты код мысалдарымен түсіндіреді. Репозиторийдегі барлық кодтардың **No-Code**, **Low-Code** және **Coding** бойынша толық жіктелуі мен жолма-жол түсініктемесі [`CODING_PARADIGMS.md`](./CODING_PARADIGMS.md) файлында да берілген.
+
+## 0. Қай файл қай тәсілге (No-Code / Low-Code / Coding) жатады?
+
+- **No-Code (Кодсыз деңгей):**
+  - `public/demo-store-feed.json` — дүкен иесі бағдарлама жазбай-ақ қосатын дайын JSON тауар фиді;
+  - `public/google8b4d0a2cf9258259.html` — Google Search Console статикалық растау файлы;
+  - Сайттағы «Бизнеске / Дүкенді қосу» визуалды формасы.
+- **Low-Code (Дайын SDK, конструктор және декларативті схемалар):**
+  - `app/api/auth/[...all]/route.ts`, `lib/auth.ts`, `lib/auth-client.ts` — `better-auth` дайын авторизация модулі;
+  - `app/api/chat/route.ts` — Vercel AI SDK (`streamText`) арқылы бірнеше жолмен қосылған AI көмекші;
+  - `components.json`, `components/ui/button.tsx` — `shadcn/ui` дайын визуалды компоненттер конфигурациясы;
+  - `lib/db/schema.ts` — Drizzle ORM декларативті дерекқор кестелері (`user`, `session`, `account`, `product`).
+- **Coding (Қолмен жазылған классикалық бағдарламалау):**
+  - `app/page.tsx` — басты бет, көптілді іздеу мен санат сүзгісі (`useMemo`), дүкен мен мекенжай көрсетілген тауар карточкалары;
+  - `components/auth-form.tsx`, `app/sign-up/page.tsx`, `app/sign-in/page.tsx` — тіркелу және кіру беттерінің логикасы мен қателерді өңдеуі;
+  - `app/api/catalog/route.ts` — сыртқы фидті парсингтеу, нормализациялау және SSRF қорғанысы;
+  - `app/api/products/route.ts` — дерекқордағы CRUD және тауар иесін тексеру (`401` / `403`);
+  - `app/api/upload/route.ts` — сурет форматы мен көлемін (`5 МБ`) тексеріп жүктеу.
 
 ## 1. Негізгі бет — `app/page.tsx`
 
