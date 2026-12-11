@@ -3,10 +3,25 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Qaydabar — Ақтаудағы дүкендер мен тауарлар',
-  description: 'Qaydabar — Ақтаудағы дүкендер, супермаркеттер, тауарлар және жергілікті брендтер каталогы.',
-  keywords: ['Qaydabar', 'Ақтау дүкендері', 'Ақтау супермаркеттері', 'тауарлар', 'дүкендер'],
-  applicationName: 'Qaydabar',
+  title: 'QaydaBar — Ақтау мен Маңғыстау дүкендері мен тауарлар каталогы',
+  description: 'QaydaBar (Қайдабар) — Ақтау мен Маңғыстаудағы дүкендер, супермаркеттер, нақты бағалар мен тауарларды 0% комиссиямен іздеу платформасы.',
+  keywords: ['qaydabar', 'QaydaBar', 'Qaydabar', 'қайдабар', 'кайдабар', 'qaydabar aktau', 'Ақтау дүкендері', 'Маңғыстау тауарлары', 'Ақтау супермаркеттері'],
+  applicationName: 'QaydaBar',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  openGraph: {
+    title: 'QaydaBar — Ақтау мен Маңғыстау дүкендері мен тауарлары',
+    description: 'Ақтау мен Маңғыстау дүкендеріндегі тауарларды, бағаларды және нақты мекенжайларды бір жерден табыңыз.',
+    siteName: 'QaydaBar',
+    locale: 'kk_KZ',
+    type: 'website',
+  },
   generator: 'v0.app',
   verification: {
     google: 'tPJKA6KRw8pCGML_0ExehQUgO3_O2esJAvbcEBqw2aI',
@@ -43,9 +58,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'QaydaBar',
+    alternateName: ['qaydabar', 'Qaydabar', 'Қайдабар', 'Кайдабар'],
+    description: 'Ақтау мен Маңғыстау дүкендері мен тауарларын іздеу платформасы',
+    inLanguage: ['kk', 'ru', 'en'],
+  }
+
   return (
     <html lang="kk">
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
